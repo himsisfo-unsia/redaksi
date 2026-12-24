@@ -1,5 +1,6 @@
 import { Badge, LinkButton } from '@himsisfo/ui'
 export const title = 'Literasi akademik di era AI: alat bantu atau jalan pintas?'
+export const summary = 'Refleksi tentang penggunaan AI dalam kuliah, dengan perhatian pada transparansi, verifikasi, dan tanggung jawab penulis.'
 export const readingMinutes = 5
 export const relatedTopics = ['integritas', 'riset', 'sumber']
 export default function LiterasiAkademikDiEraAi({ link }) {

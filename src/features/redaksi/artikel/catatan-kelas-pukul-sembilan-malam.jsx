@@ -1,5 +1,6 @@
 import { Badge, LinkButton } from '@himsisfo/ui'
 export const title = 'Catatan dari kelas pukul sembilan malam.'
+export const summary = 'Catatan tentang pengalaman mengikuti kelas malam dan cara mahasiswa menjaga ritme belajar.'
 export const readingMinutes = 4
 export const relatedTopics = ['pjj', 'pengalaman-kuliah', 'partisipasi']
 export default function CatatanKelasPukulSembilanMalam({ link }) {

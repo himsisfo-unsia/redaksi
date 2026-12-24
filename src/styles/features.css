@@ -3,11 +3,52 @@
 .reading-nav a { color:var(--accent-strong); font-weight:700; font-size:.9rem; }
 .reading-nav a:hover { text-decoration:underline; }
 .reading-page .article-cover { width:min(100% - 36px,1060px); height:clamp(150px,19vw,260px); min-height:0; border-radius:20px; margin-inline:auto; }
-.reading-page .article-content { width:min(100% - 40px,960px); margin-inline:auto; padding:clamp(28px,4vw,56px) 0 72px; }
+.reading-page .article-content { width:min(100% - 40px,960px); margin-inline:auto; padding:clamp(28px,4vw,56px) 0 clamp(32px,4vw,52px); }
 .reading-page .article-title { font-size:clamp(2rem,4.3vw,3.45rem); padding:0; text-wrap:balance; }
 .reading-page .article-body { font-size:clamp(1rem,1.4vw,1.14rem); color:var(--text); margin-top:32px; }
 .reading-page .article-body h2 { font-size:1.45rem; line-height:1.28; margin:2rem 0 .7rem; }
 .reading-page .article-byline { color:var(--text-2); }
+.article-share {
+  width: min(100% - 40px, 960px);
+  margin-inline: auto;
+  padding-block: 22px clamp(36px, 5vw, 60px);
+  border-top: 1px solid var(--line);
+}
+.article-share h2 { font-size: 1.2rem; margin-bottom: 12px; }
+.share-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.share-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 8px 14px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  color: var(--text);
+  background: var(--surface);
+  font: inherit;
+  font-size: .88rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.share-link svg { flex: none; color: var(--accent-strong); }
+.share-link:hover { border-color: var(--accent-strong); color: var(--accent-strong); }
+.share-link.share-whatsapp {
+  background: color-mix(in srgb, var(--surface) 87%, var(--c-mint-500));
+}
+.article-share [hidden] { display: none; }
+.share-status { margin-top: 10px; color: var(--text-2); font-size: .88rem; }
+.share-status:empty { margin: 0; }
+.share-copy-fallback { display: grid; gap: 6px; margin-top: 12px; font-size: .88rem; }
+.share-copy-fallback input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--line-2);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+}
 .related-articles {
   border-top: 1px solid var(--line);
   background: var(--surface-2);

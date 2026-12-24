@@ -1,5 +1,6 @@
 import { Badge, LinkButton } from '@himsisfo/ui'
 export const title = 'Kritik untuk kampus daring: jangan berhenti di grup WhatsApp.'
+export const summary = 'Cara menyampaikan kendala kuliah daring dengan fakta, dampak, dan usulan yang bisa ditindaklanjuti.'
 export const readingMinutes = 5
 export const relatedTopics = ['pjj', 'partisipasi', 'lingkungan-belajar']
 export default function KritikUntukKampusDaring({ link }) {

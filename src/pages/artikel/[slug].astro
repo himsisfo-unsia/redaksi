@@ -2,12 +2,14 @@
 import Reader from '../../layouts/Reader.jsx'
 import { siteLinks } from '../../lib/links'
 import type { ComponentType } from 'react'
+import { existsSync } from 'node:fs'
 
 type ArticlePage = {
   title: string
   default: ComponentType<ReturnType<typeof siteLinks>>
   readingMinutes?: number
   relatedTopics?: string[]
+  summary?: string
 }
 
 export function getStaticPaths() {
@@ -17,6 +19,7 @@ export function getStaticPaths() {
     return { slug, page }
   })
 
+  const publicUrl = (import.meta.env.PUBLIC_SITE_URL || 'https://himsisfo-unsia.github.io/redaksi/').replace(/\/?$/, '/')
   return articles.map(({ slug, page }) => {
     const topics = new Set(page.relatedTopics ?? [])
     const related = articles
@@ -30,7 +33,18 @@ export function getStaticPaths() {
       .sort((a, b) => b.matches - a.matches || a.slug.localeCompare(b.slug, 'id'))
       .slice(0, 3)
 
-    return { params: { slug }, props: { page, related } }
+    const individualImage = 'img/share/' + slug + '.jpg'
+    const hasCover = existsSync('public/assets/' + individualImage)
+    const imagePath = hasCover ? individualImage : 'img/share/redaksi.jpg'
+    const share = {
+      title: page.title,
+      url: new URL('artikel/' + slug + '/', publicUrl).href,
+      imagePath,
+      imageUrl: new URL('assets/' + imagePath, publicUrl).href,
+      imageAlt: hasCover ? 'Sampul artikel ' + page.title : 'Redaksi HIMSISFO UNSIA',
+    }
+
+    return { params: { slug }, props: { page, related, share } }
   })
 }
 ---
@@ -39,4 +53,5 @@ export function getStaticPaths() {
   section="artikel"
   page={Astro.props.page}
   related={Astro.props.related}
+  share={Astro.props.share}
 />

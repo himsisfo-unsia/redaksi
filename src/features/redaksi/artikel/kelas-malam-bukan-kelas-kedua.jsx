@@ -1,5 +1,6 @@
 import { Badge, LinkButton } from '@himsisfo/ui'
 export const title = 'Kelas malam, bukan kelas kedua.'
+export const summary = 'Refleksi tentang ritme kuliah jarak jauh bagi mahasiswa yang belajar setelah bekerja.'
 export const readingMinutes = 6
 export const relatedTopics = ['pjj', 'pengalaman-kuliah', 'partisipasi']
 export default function KelasMalamBukanKelasKedua({ link }) {

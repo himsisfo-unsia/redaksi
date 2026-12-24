@@ -1,5 +1,6 @@
 import { Badge, LinkButton } from '@himsisfo/ui'
 export const title = 'KRS bukan sekadar klik: membaca ulang tujuan belajar.'
+export const summary = 'Pertanyaan yang membantu mahasiswa menyusun rencana studi sesuai tujuan dan waktu yang tersedia.'
 export const readingMinutes = 4
 export const relatedTopics = ['pjj', 'perencanaan-studi']
 export default function KrsBukanSekadarKlik({ link }) {

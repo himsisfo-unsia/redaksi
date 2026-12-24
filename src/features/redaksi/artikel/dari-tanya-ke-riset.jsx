@@ -1,5 +1,6 @@
 import { Badge, LinkButton } from '@himsisfo/ui'
 export const title = 'Dari tanya ke riset: cara memulai penelitian kecil di kelas PJJ.'
+export const summary = 'Panduan memulai riset kecil dari masalah sehari-hari dengan pertanyaan yang bisa dijawab.'
 export const readingMinutes = 7
 export const relatedTopics = ['pjj', 'riset', 'sumber']
 export default function DariTanyaKeRiset({ link }) {

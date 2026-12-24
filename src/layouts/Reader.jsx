@@ -1,15 +1,18 @@
 import { Container, Badge, Icon } from '@himsisfo/ui'
 import MainLayout from './MainLayout'
 import RelatedArticles from '../features/redaksi/RelatedArticles'
+import ArticleShare from '../features/redaksi/ArticleShare'
 const labels = { karya: 'Karya Mahasiswa' }
-export default function Reader({ site, section, page, related = [] }) {
+export default function Reader({ site, section, page, related = [], share }) {
   const { title, default: Content } = page
   if (section === 'artikel')
     return (
       <MainLayout
         site={site}
         title={title}
-        description={'Artikel contoh Redaksi HIMSISFO UNSIA. ' + title}
+        description={page.summary ?? 'Artikel contoh Redaksi HIMSISFO UNSIA. ' + title}
+        scripts={share ? ['article-share'] : []}
+        share={share}
       >
         <main id="konten" className="reading-page">
           <Container as="nav" className="reading-nav" aria-label="Navigasi artikel">
@@ -20,6 +23,7 @@ export default function Reader({ site, section, page, related = [] }) {
             <Badge className="badge-neutral">Artikel contoh</Badge>
           </Container>
           <Content {...site} />
+          {share && <ArticleShare share={share} asset={site.asset} />}
           <RelatedArticles articles={related} link={site.link} />
         </main>
       </MainLayout>

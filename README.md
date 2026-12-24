@@ -23,6 +23,7 @@ Setelah kode dan data publik ada di GitHub, buka **Actions → Uji dan terbitkan
 Mulai dari [Redaksi](src/features/redaksi/Redaksi.jsx). Urutan komponen di sini menentukan susunan halaman. Rute Astro berada di src/pages, komponen khusus di src/features, dan metadata di src/layouts. Gunakan src/lib/links.ts untuk URL server serta disk.
 
 - Artikel berada di src/features/redaksi/artikel dan karya di src/features/karya/detail. Ekspor title dan komponen default untuk membuat halaman detail.
+- Gambar berbagi artikel disimpan di `public/assets/img/share/<slug>.jpg` dengan ukuran 1200 × 630 px. Artikel yang belum punya gambar memakai `redaksi.jpg`. Gunakan `PUBLIC_SITE_URL` untuk mengatur URL publik pada tautan dan pratinjau.
 - Tulis kelas Tailwind 4 lengkap di JSX dengan awalan tw: (contoh tw:flex tw:gap-4). Awalan memisahkan kelas Tailwind dari gaya lama. src/styles/app.css memuat token bersama tanpa Preflight.
 - Gunakan Button untuk aksi dan LinkButton untuk tautan. Warna, komponen, navigasi, skrip umum dan gaya bersama berasal dari @himsisfo/ui. MainLayout memberikan kontak dan siteLinks dari aplikasi.
 - npm run dev dan npm run build menyiapkan app.js dan app.css otomatis. Jangan mengedit berkas keluaran di public/assets secara langsung.

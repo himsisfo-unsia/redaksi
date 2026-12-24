@@ -37,6 +37,13 @@ for (const route of routes) {
     assert.match(html, /<title>[^<|—–]+ · HIMSISFO UNSIA<\/title>/)
     assert.match(html, /href="(?:\.\.?\/)+assets\/css\/app\.css"/)
     assert.doesNotMatch(html, /\.directory-private|community-draft\.json/)
+    if (route.startsWith('artikel/')) {
+      const canonical = html.match(/rel="canonical" href="(https:\/\/[^"]+)"/)?.[1]
+      assert.ok(canonical?.endsWith('/' + route.replace('index.html', '')))
+      assert.match(html, /property="og:image" content="https:\/\/[^"]+\/assets\/img\/share\/[^"]+\.jpg"/)
+      assert.match(html, /data-article-share/)
+      assert.match(html, /https:\/\/wa\.me\/\?text=/)
+    }
     for (const [, url] of html.matchAll(/(?:data-file-href|href|src)="(\.\.?\/[^"#?]+)/g)) {
       if (url.includes('/himsisfo-') && !process.env.TEST_PEER) continue
       assert.ok(existsSync(resolve(dirname(file), url)), url)
