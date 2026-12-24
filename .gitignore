@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+.env*
+!.env.example
+Thumbs.db
+.DS_Store
+debug.log
+public/assets/css/app.css
+public/assets/js/app.js

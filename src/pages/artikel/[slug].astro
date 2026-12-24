@@ -1,0 +1,42 @@
+---
+import Reader from '../../layouts/Reader.jsx'
+import { siteLinks } from '../../lib/links'
+import type { ComponentType } from 'react'
+
+type ArticlePage = {
+  title: string
+  default: ComponentType<ReturnType<typeof siteLinks>>
+  readingMinutes?: number
+  relatedTopics?: string[]
+}
+
+export function getStaticPaths() {
+  const pages = import.meta.glob<ArticlePage>('../../features/redaksi/artikel/*.jsx', { eager: true })
+  const articles = Object.entries(pages).map(([file, page]) => {
+    const [slug] = file.slice('../../features/redaksi/artikel/'.length, -4).split('/')
+    return { slug, page }
+  })
+
+  return articles.map(({ slug, page }) => {
+    const topics = new Set(page.relatedTopics ?? [])
+    const related = articles
+      .filter((article) => article.slug !== slug)
+      .map((article) => ({
+        slug: article.slug,
+        title: article.page.title,
+        minutes: article.page.readingMinutes,
+        matches: (article.page.relatedTopics ?? []).filter((topic) => topics.has(topic)).length,
+      }))
+      .sort((a, b) => b.matches - a.matches || a.slug.localeCompare(b.slug, 'id'))
+      .slice(0, 3)
+
+    return { params: { slug }, props: { page, related } }
+  })
+}
+---
+<Reader
+  site={siteLinks(Astro.url.pathname)}
+  section="artikel"
+  page={Astro.props.page}
+  related={Astro.props.related}
+/>

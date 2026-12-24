@@ -1,0 +1,19 @@
+/* Generated assets live under public/assets/css. Only scan current application code. */
+@layer theme, reset, utilities;
+@import "tailwindcss/theme.css" layer(theme) prefix(tw);
+@import "tailwindcss/utilities.css" layer(utilities) source(none) prefix(tw);
+@import "./fonts.css";
+@import "@himsisfo/ui/styles/theme.css";
+@import "@himsisfo/ui/styles/reset.css" layer(reset);
+@import "@himsisfo/ui/styles/base.css";
+@import "@himsisfo/ui/styles/motion.css";
+@import "@himsisfo/ui/styles/site.css";
+@import "@himsisfo/ui/styles/pages.css";
+@import "./features.css";
+@import "@himsisfo/ui/styles/panduan.css";
+@import "@himsisfo/ui/styles/portal.css";
+@source "../features";
+@source "../layouts";
+@source "../components";
+@source "../../public/assets/js";
+@source "../../node_modules/@himsisfo/ui/src";

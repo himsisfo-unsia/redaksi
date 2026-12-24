@@ -1,0 +1,13 @@
+---
+import Reader from '../../layouts/Reader.jsx'
+import { siteLinks } from '../../lib/links'
+
+export function getStaticPaths() {
+  const pages = import.meta.glob('../../features/*/detail/*.jsx', { eager: true })
+  return Object.entries(pages).map(([file, page]) => {
+    const [section, , slug] = file.slice('../../features/'.length, -4).split('/')
+    return { params: { section, slug }, props: { page } }
+  })
+}
+---
+<Reader site={siteLinks(Astro.url.pathname)} section={Astro.params.section} page={Astro.props.page} />

@@ -1,0 +1,67 @@
+name: Uji dan terbitkan Pages
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Terbitkan ke GitHub Pages setelah build dan tes lulus
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: himsisfo-redaksi
+    env:
+      ASTRO_TELEMETRY_DISABLED: '1'
+      BASE_PATH: '/redaksi'
+      PUBLIC_PEER_URL: 'https://himsisfo-unsia.github.io/'
+    steps:
+      - name: Ambil kode situs
+        uses: actions/checkout@v7
+        with:
+          path: himsisfo-redaksi
+          persist-credentials: false
+      - name: Ambil data publik HIMSISFO
+        uses: actions/checkout@v7
+        with:
+          repository: himsisfo-unsia/himsisfo-web-content
+          path: himsisfo-web-content
+          sparse-checkout: data
+          persist-credentials: false
+      - name: Siapkan Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: himsisfo-redaksi/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - name: Simpan hasil build
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: himsisfo-redaksi/dist
+
+  deploy:
+    if: ${{ inputs.publish }}
+    needs: build
+    runs-on: ubuntu-latest
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Terbitkan ke GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

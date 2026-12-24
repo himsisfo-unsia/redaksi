@@ -1,0 +1,39 @@
+import { features } from '@himsisfo/ui'
+import { email, instagram } from '../../../himsisfo-web-content/data/contacts.json'
+
+if (!/^[a-z0-9._+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(email) || !/^[a-z0-9._]{1,30}$/i.test(instagram)) {
+  throw new Error('Periksa email dan nama pengguna Instagram di contacts.json')
+}
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/')
+const peer = (import.meta.env.PUBLIC_PEER_URL || 'http://localhost:4321/').replace(/\/?$/, '/')
+
+
+export { email, instagram }
+
+export function siteLinks(pathname: string) {
+  const parts = pathname.slice(base.length).split('/').filter(Boolean)
+  const local = '../'.repeat(parts.length) || './'
+  const current = parts[0] || 'redaksi'
+  const grouped = (name: string) => (name === 'karya' || name === 'kegiatan') && !features[name]
+  const active = grouped(current) || ['artikel', 'kirim-tulisan'].includes(current) ? 'redaksi' : current
+  function asset(file: string) {
+    return (import.meta.env.DEV ? base : local) + 'assets/' + file
+  }
+  function link(name: string, suffix = '') {
+    if (grouped(name)) {
+      suffix = '#' + name
+      name = 'redaksi'
+    }
+    const editorial = name.startsWith('artikel/') || name.startsWith('karya/') ||
+      ['redaksi','karya','kirim-tulisan'].includes(name)
+    const sameSite = editorial
+    const route = ['index','redaksi'].includes(name) ? '' : name + '/'
+    const disk = sameSite ? local : local + '../../himsisfo-web/dist/'
+    return {
+      href: (sameSite ? base : peer) + route + suffix,
+      'data-file-href': disk + route + 'index.html' + suffix,
+    }
+  }
+  return { asset, link, active }
+}
