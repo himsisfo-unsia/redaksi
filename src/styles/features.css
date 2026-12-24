@@ -14,7 +14,6 @@
   padding-block: 22px clamp(36px, 5vw, 60px);
   border-top: 1px solid var(--line);
 }
-.article-share h2 { font-size: 1.2rem; margin-bottom: 12px; }
 .share-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .share-link {
   display: inline-flex;
@@ -36,6 +35,18 @@
 .share-link:hover { border-color: var(--accent-strong); color: var(--accent-strong); }
 .share-link.share-whatsapp {
   background: color-mix(in srgb, var(--surface) 87%, var(--c-mint-500));
+}
+.share-toggle { list-style: none; }
+.share-toggle::-webkit-details-marker { display: none; }
+.share-disclosure[open] .share-chevron { transform: rotate(180deg); }
+.share-options {
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 12px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
 }
 .article-share [hidden] { display: none; }
 .share-status { margin-top: 10px; color: var(--text-2); font-size: .88rem; }

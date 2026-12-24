@@ -9,6 +9,12 @@
   const fallback = panel.querySelector('[data-share-fallback]')
   const status = panel.querySelector('[data-share-status]')
 
+  panel.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !panel.open) return
+    panel.open = false
+    panel.querySelector('summary').focus()
+  })
+
   copy.hidden = false
   copy.addEventListener('click', async () => {
     try {
