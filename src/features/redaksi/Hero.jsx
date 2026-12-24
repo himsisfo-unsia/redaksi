@@ -1,7 +1,7 @@
 import { PageHero, LinkButton, Icon } from '@himsisfo/ui'
 
 const pillars = [
-  ['Independen', 'Dikelola mahasiswa, bebas kendali prodi', 'var(--sky)'],
+  ['Independen', 'Dikelola oleh tim redaksi mahasiswa', 'var(--sky)'],
   ['Konstruktif', 'Kritik disertai konteks & solusi nyata', 'var(--orchid)'],
   ['Terverifikasi', 'Penulis, data, dan rujukan jelas', 'var(--aqua)'],
 ]
