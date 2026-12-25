@@ -1,10 +1,4 @@
-import { PageHero, LinkButton, Icon } from '@himsisfo/ui'
-
-const picks = [
-  ['karya/sigap', 'SIGAP — Dasbor gawat darurat', 'zap'],
-  ['karya/jejak-karbon-kampus', 'Jejak Karbon Kampus', 'layers'],
-  ['karya/kompetisi-ui-ux', 'Juara 2 UI/UX Nasional 2026', 'award'],
-]
+import { PageHero, LinkButton } from '@himsisfo/ui'
 
 export default function Hero({ link }) {
   return (
@@ -18,31 +12,47 @@ export default function Hero({ link }) {
           <span>dari kelas ke nyata.</span>
         </>
       }
-      summary="Jelajahi penelitian, proyek perangkat lunak, dan capaian otentik mahasiswa Sistem Informasi UNSIA yang dibangun lewat proses belajar jujur."
+      summary="Ruang pamer penelitian, proyek perangkat lunak, dan capaian otentik mahasiswa Sistem Informasi UNSIA yang dibangun lewat proses belajar jujur."
       actions={
         <>
-          <LinkButton href="#katalog">Jelajahi karya</LinkButton>
+          <LinkButton href="#katalog">Lihat katalog</LinkButton>
           <a {...link('karya/kirim')} data-legacy="kirim-karya">
-            Kirim karyamu{' '}
-            <Icon name="arrow-right" size={16} className="action-icon" />
+            Kirim karyamu →
           </a>
         </>
       }
-      stripAs="nav"
-      stripAriaLabel="Karya pilihan"
       strip={
-        <div className="portal-dock-grid" style={{ '--dock-cols': 3 }}>
-          {picks.map(([route, label, icon]) => (
-            <a key={route} className="portal-dock-item" {...link(route)}>
-              <svg className="icon" aria-hidden="true">
-                <use href={'#i-' + icon} />
-              </svg>
-              <span className="dock-text">{label}</span>
-              <svg className="icon dock-trail" aria-hidden="true">
-                <use href="#i-arrow-up-right" />
-              </svg>
-            </a>
-          ))}
+        <div className="portal-dock-grid" style={{ '--dock-cols': 3 }} aria-label="Ketentuan etalase karya">
+          <div className="portal-dock-item">
+            <svg className="icon" aria-hidden="true">
+              <use href="#i-code" />
+            </svg>
+            <div className="dock-meta">
+              <strong>Proyek &amp; riset</strong>
+              <span>Aplikasi, data, UI/UX, atau makalah</span>
+            </div>
+          </div>
+          <div className="portal-dock-item">
+            <svg className="icon" aria-hidden="true">
+              <use href="#i-shield" />
+            </svg>
+            <div className="dock-meta">
+              <strong>Proses jujur</strong>
+              <span>Karya orisinal dengan rujukan jelas</span>
+            </div>
+          </div>
+          <a className="portal-dock-item" {...link('karya/kirim')}>
+            <svg className="icon" aria-hidden="true">
+              <use href="#i-send" />
+            </svg>
+            <div className="dock-meta">
+              <strong>Kirim karyamu</strong>
+              <span>Ajukan untuk edisi perdana</span>
+            </div>
+            <svg className="icon dock-trail" aria-hidden="true">
+              <use href="#i-arrow-up-right" />
+            </svg>
+          </a>
         </div>
       }
     />

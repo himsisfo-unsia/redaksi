@@ -1,5 +1,11 @@
 import { Container, Badge } from '@himsisfo/ui'
-export default function Sorotan({ link }) {
+import { getFeaturedArticle } from '../../lib/articles'
+
+const featured = getFeaturedArticle()
+
+export default function Sorotan({ link, asset }) {
+  if (!featured) return null
+
   return (
     <section className="section tw:py-[clamp(3.5rem,6vw,6.25rem)] tw:max-sm:py-10">
       <Container>
@@ -14,35 +20,50 @@ export default function Sorotan({ link }) {
           </div>
           <div>
             <p className="lead">
-              Setiap edisi kami memilih satu tulisan yang layak dibaca lebih lama. Kali ini tentang
-              mereka yang belajar setelah pekerjaan utama selesai.
+              Setiap edisi kami mengangkat tulisan utama yang menyuarakan semangat reformasi,
+              integritas akademik, dan kemandirian mahasiswa Sistem Informasi.
             </p>
           </div>
         </div>
 
         <article
           className="featured-post tw:relative tw:grid tw:bg-panel tw:overflow-hidden"
-          id="artikel-1"
+          id="artikel-sorotan"
         >
           <div className="post-cover tw:relative tw:overflow-hidden">
-            <div className="art art-opini tw:relative tw:overflow-hidden" aria-hidden="true">
-              <span className="art-tag tw:absolute">
-                <Badge className="badge-glass">Opini</Badge>
-              </span>
-              <span className="art-glyph tw:absolute tw:font-heading tw:font-bold">“</span>
-              <span className="art-orb tw:absolute"></span>
-              <span className="art-label tw:absolute tw:font-medium tw:uppercase">
-                Redaksi · Edisi 01
-              </span>
-            </div>
+            {featured.cover ? (
+              <div className="art art-photo tw:relative tw:overflow-hidden" aria-hidden="true">
+                <img
+                  className="art-photo-img"
+                  src={asset(featured.cover)}
+                  alt=""
+                  width="1280"
+                  height="720"
+                  decoding="async"
+                />
+                <span className="art-tag tw:absolute">
+                  <Badge className="badge-glass">{featured.category}</Badge>
+                </span>
+                <span className="art-label tw:absolute tw:font-medium tw:uppercase">
+                  Redaksi · {featured.status}
+                </span>
+              </div>
+            ) : (
+              <div className="art art-ai tw:relative tw:overflow-hidden" aria-hidden="true">
+                <span className="art-tag tw:absolute">
+                  <Badge className="badge-glass">{featured.category}</Badge>
+                </span>
+                <span className="art-glyph art-glyph-word tw:absolute tw:font-heading tw:font-bold">§</span>
+                <span className="art-label tw:absolute tw:font-medium tw:uppercase">
+                  Redaksi · {featured.status}
+                </span>
+              </div>
+            )}
           </div>
           <div className="featured-body tw:flex tw:flex-col tw:items-start tw:justify-center">
-            <Badge className="badge-violet">Sorotan edisi</Badge>
-            <h3>Kelas malam, bukan kelas kedua.</h3>
-            <p>
-              Mahasiswa PJJ sering belajar setelah pekerjaan utama selesai. Kualitas pendidikan tidak
-              seharusnya diukur dari seberapa sering seseorang bisa hadir serentak.
-            </p>
+            <Badge className="badge-lime">Sorotan edisi</Badge>
+            <h3>{featured.title}</h3>
+            <p>{featured.summary}</p>
             <span className="post-more tw:inline-flex tw:items-center tw:gap-2 tw:mt-5.5 tw:font-bold">
               Baca artikel{' '}
               <svg className="icon icon-arrow" aria-hidden="true">
@@ -50,18 +71,26 @@ export default function Sorotan({ link }) {
               </svg>
             </span>
             <div className="post-byline tw:flex tw:flex-wrap tw:items-center tw:mt-5">
-              <span className="avatar tw:inline-flex tw:items-center tw:justify-center tw:font-heading tw:font-bold tw:flex-none">
-                NP
+              <span className="avatar avatar-violet tw:inline-flex tw:items-center tw:justify-center tw:font-heading tw:font-bold tw:flex-none">
+                {featured.initials}
               </span>
               <span>
-                <strong>Nadia Prameswari</strong> · 6 mnt baca
+                <strong>{featured.author}</strong>
+                {featured.dateLabel && (
+                  <>
+                    {' · '}
+                    <time dateTime={featured.date}>{featured.dateLabel}</time>
+                  </>
+                )}
+                {' · '}
+                {featured.readingMinutes} mnt baca
               </span>
             </div>
           </div>
           <a
             className="post-hit tw:absolute"
-            {...link('artikel/kelas-malam-bukan-kelas-kedua')}
-            aria-label="Baca artikel: Kelas malam, bukan kelas kedua."
+            {...link('artikel/' + featured.slug)}
+            aria-label={'Baca artikel: ' + featured.title}
           ></a>
         </article>
       </Container>

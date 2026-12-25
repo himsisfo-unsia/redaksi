@@ -1,57 +1,49 @@
 ---
 import Reader from '../../layouts/Reader.jsx'
+import { getArticles } from '../../lib/articles'
 import { siteLinks } from '../../lib/links'
-import type { ComponentType } from 'react'
 import { existsSync } from 'node:fs'
 
-type ArticlePage = {
-  title: string
-  default: ComponentType<ReturnType<typeof siteLinks>>
-  readingMinutes?: number
-  relatedTopics?: string[]
-  summary?: string
-}
-
 export function getStaticPaths() {
-  const pages = import.meta.glob<ArticlePage>('../../features/redaksi/artikel/*.jsx', { eager: true })
-  const articles = Object.entries(pages).map(([file, page]) => {
-    const [slug] = file.slice('../../features/redaksi/artikel/'.length, -4).split('/')
-    return { slug, page }
-  })
+  const articles = getArticles()
+  const publicUrl = (
+    import.meta.env.PUBLIC_SITE_URL || 'https://himsisfo-unsia.github.io/redaksi/'
+  ).replace(/\/?$/, '/')
 
-  const publicUrl = (import.meta.env.PUBLIC_SITE_URL || 'https://himsisfo-unsia.github.io/redaksi/').replace(/\/?$/, '/')
-  return articles.map(({ slug, page }) => {
-    const topics = new Set(page.relatedTopics ?? [])
+  return articles.map((article) => {
+    const topics = new Set(article.relatedTopics)
     const related = articles
-      .filter((article) => article.slug !== slug)
-      .map((article) => ({
-        slug: article.slug,
-        title: article.page.title,
-        minutes: article.page.readingMinutes,
-        matches: (article.page.relatedTopics ?? []).filter((topic) => topics.has(topic)).length,
+      .filter((other) => other.slug !== article.slug)
+      .map((other) => ({
+        slug: other.slug,
+        title: other.title,
+        date: other.date,
+        dateLabel: other.dateLabel,
+        minutes: other.readingMinutes,
+        matches: other.relatedTopics.filter((topic) => topics.has(topic)).length,
       }))
       .sort((a, b) => b.matches - a.matches || a.slug.localeCompare(b.slug, 'id'))
       .slice(0, 3)
 
-    const individualImage = 'img/share/' + slug + '.jpg'
+    const individualImage = 'img/share/' + article.slug + '.jpg'
     const hasCover = existsSync('public/assets/' + individualImage)
     const imagePath = hasCover ? individualImage : 'img/share/redaksi.jpg'
     const share = {
-      title: page.title,
-      url: new URL('artikel/' + slug + '/', publicUrl).href,
+      title: article.title,
+      url: new URL('artikel/' + article.slug + '/', publicUrl).href,
       imagePath,
       imageUrl: new URL('assets/' + imagePath, publicUrl).href,
-      imageAlt: hasCover ? 'Sampul artikel ' + page.title : 'Redaksi HIMSISFO UNSIA',
+      imageAlt: hasCover ? 'Sampul artikel ' + article.title : 'Redaksi HIMSISFO UNSIA',
     }
 
-    return { params: { slug }, props: { page, related, share } }
+    return { params: { slug: article.slug }, props: { article, related, share } }
   })
 }
 ---
 <Reader
   site={siteLinks(Astro.url.pathname)}
   section="artikel"
-  page={Astro.props.page}
+  article={Astro.props.article}
   related={Astro.props.related}
   share={Astro.props.share}
 />

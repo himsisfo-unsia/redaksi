@@ -35,6 +35,16 @@ jobs:
           path: himsisfo-web-content
           sparse-checkout: data
           persist-credentials: false
+      - name: Ambil konten Redaksi HIMSISFO
+        uses: actions/checkout@v7
+        with:
+          repository: himsisfo-unsia/himsisfo-redaksi-content
+          path: himsisfo-redaksi-content
+          sparse-checkout: |
+            articles
+            works
+            assets
+          persist-credentials: false
       - name: Siapkan Node.js
         uses: actions/setup-node@v7
         with:

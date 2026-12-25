@@ -2,15 +2,22 @@ import { Container, Badge, Icon } from '@himsisfo/ui'
 import MainLayout from './MainLayout'
 import RelatedArticles from '../features/redaksi/RelatedArticles'
 import ArticleShare from '../features/redaksi/ArticleShare'
+import MarkdownArticle from '../features/redaksi/MarkdownArticle'
+import MarkdownWork from '../features/karya/MarkdownWork'
+
 const labels = { karya: 'Karya Mahasiswa' }
-export default function Reader({ site, section, page, related = [], share }) {
-  const { title, default: Content } = page
-  if (section === 'artikel')
+
+export default function Reader({ site, section, page, article, work, related = [], share }) {
+  if (section === 'artikel') {
+    const title = article ? article.title : page.title
+    const summary = article ? article.summary : page.summary
+    const status = article ? article.status : page.status
+    const Content = page?.default
     return (
       <MainLayout
         site={site}
         title={title}
-        description={page.summary ?? 'Artikel contoh Redaksi HIMSISFO UNSIA. ' + title}
+        description={summary ?? 'Artikel Redaksi HIMSISFO UNSIA. ' + title}
         scripts={share ? ['article-share'] : []}
         share={share}
       >
@@ -20,14 +27,47 @@ export default function Reader({ site, section, page, related = [], share }) {
               <Icon name="arrow-left" size={16} className="action-icon" />{' '}
               Kembali ke Redaksi
             </a>
-            <Badge className="badge-neutral">Artikel contoh</Badge>
+            <Badge className={status ? 'badge-lime' : 'badge-neutral'}>
+              {status ?? 'Artikel contoh'}
+            </Badge>
           </Container>
-          <Content {...site} />
-          {share && <ArticleShare share={share} asset={site.asset} />}
+          {article ? (
+            <MarkdownArticle article={article} link={site.link} asset={site.asset} />
+          ) : (
+            <Content {...site} />
+          )}
+          {share && <ArticleShare share={share} />}
           <RelatedArticles articles={related} link={site.link} />
         </main>
       </MainLayout>
     )
+  }
+
+  if (section === 'karya' && work) {
+    return (
+      <MainLayout
+        site={site}
+        title={work.title}
+        description={work.summary || work.title + ' · Karya Mahasiswa HIMSISFO UNSIA'}
+        scripts={share ? ['article-share'] : []}
+        share={share}
+      >
+        <main id="konten" className="reading-page">
+          <Container as="nav" className="reading-nav" aria-label="Navigasi karya">
+            <a {...site.link('karya')}>
+              <Icon name="arrow-left" size={16} className="action-icon" />{' '}
+              Kembali ke Karya Mahasiswa
+            </a>
+            <Badge className="badge-lime">{work.status}</Badge>
+          </Container>
+          <MarkdownWork work={work} link={site.link} asset={site.asset} />
+          {share && <ArticleShare share={share} />}
+        </main>
+      </MainLayout>
+    )
+  }
+
+  const { title, default: Content } = page
   const label = labels[section]
   if (!label || !title) throw new Error('Halaman detail tidak lengkap')
   return (

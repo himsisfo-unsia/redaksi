@@ -1,13 +1,44 @@
 ---
 import Reader from '../../layouts/Reader.jsx'
 import { siteLinks } from '../../lib/links'
+import { getWorks } from '../../lib/works'
+import { existsSync } from 'node:fs'
 
 export function getStaticPaths() {
+  const publicUrl = (
+    import.meta.env.PUBLIC_SITE_URL || 'https://himsisfo-unsia.github.io/redaksi/'
+  ).replace(/\/?$/, '/')
+
   const pages = import.meta.glob('../../features/*/detail/*.jsx', { eager: true })
-  return Object.entries(pages).map(([file, page]) => {
+  const staticPaths = Object.entries(pages).map(([file, page]) => {
     const [section, , slug] = file.slice('../../features/'.length, -4).split('/')
     return { params: { section, slug }, props: { page } }
   })
+
+  const workPaths = getWorks().map((work) => {
+    const individualImage = 'img/share/karya-' + work.slug + '.jpg'
+    const hasCover = existsSync('public/assets/' + individualImage)
+    const imagePath = hasCover ? individualImage : 'img/share/redaksi.jpg'
+    const share = {
+      title: work.title,
+      url: new URL('karya/' + work.slug + '/', publicUrl).href,
+      imagePath,
+      imageUrl: new URL('assets/' + imagePath, publicUrl).href,
+      imageAlt: hasCover ? 'Pratinjau karya ' + work.title : 'Etalase Karya HIMSISFO UNSIA',
+    }
+    return {
+      params: { section: 'karya', slug: work.slug },
+      props: { work, share },
+    }
+  })
+
+  return [...staticPaths, ...workPaths]
 }
 ---
-<Reader site={siteLinks(Astro.url.pathname)} section={Astro.params.section} page={Astro.props.page} />
+<Reader
+  site={siteLinks(Astro.url.pathname)}
+  section={Astro.params.section}
+  page={Astro.props.page}
+  work={Astro.props.work}
+  share={Astro.props.share}
+/>

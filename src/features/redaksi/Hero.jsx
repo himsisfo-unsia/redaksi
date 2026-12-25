@@ -13,12 +13,12 @@ export default function Hero({ link }) {
       eyebrow="Redaksi Independen · Edisi 01"
       title={
         <>
-          Suara kritis dari
+          Suara mahasiswa
           <br />
-          <span>ruang kuliah.</span>
+          <span>yang mencoba jujur</span>
         </>
       }
-      summary="Baca opini dan kabar mahasiswa SI, ikuti agenda, atau jelajahi karya temanmu."
+      summary="Ruang literasi, liputan kegiatan, apresiasi prestasi, dan etalase karya orisinal mahasiswa Sistem Informasi UNSIA dalam ikhtiar menjaga integritas akademik."
       actions={
         <>
           <LinkButton href="#tulisan">Jelajahi publikasi</LinkButton>

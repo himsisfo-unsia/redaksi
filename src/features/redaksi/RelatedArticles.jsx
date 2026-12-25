@@ -13,17 +13,21 @@ export default function RelatedArticles({ articles, link }) {
           </a>
         </div>
         <ul className="related-grid tw:grid tw:gap-4">
-          {articles.map(({ slug, title, minutes }) => (
+          {articles.map(({ slug, title, date, dateLabel, minutes }) => (
             <li key={slug}>
               <a className="related-card tw:flex tw:h-full tw:flex-col tw:bg-panel" {...link('artikel/' + slug)}>
                 <h3>{title}</h3>
                 <span className="related-meta tw:mt-auto tw:flex tw:items-center tw:justify-between tw:gap-3">
-                  {minutes && (
-                    <span className="tw:flex tw:items-center tw:gap-2">
-                      <Icon name="clock" size={16} />
-                      {minutes} menit baca
-                    </span>
-                  )}
+                  <span className="tw:flex tw:flex-wrap tw:items-center tw:gap-x-2 tw:gap-y-1">
+                    {dateLabel && <time dateTime={date}>{dateLabel}</time>}
+                    {dateLabel && minutes && <span aria-hidden="true">·</span>}
+                    {minutes && (
+                      <span className="tw:inline-flex tw:items-center tw:gap-1.5">
+                        <Icon name="clock" size={15} />
+                        {minutes} mnt baca
+                      </span>
+                    )}
+                  </span>
                   <Icon name="arrow-right" size={19} className="related-arrow tw:ml-auto tw:shrink-0" />
                 </span>
               </a>
