@@ -23,7 +23,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 64% 48%;
+  object-position: center center;
 }
 .reading-page .article-cover .art-photo-img,
 .work-cover .art-photo-img {

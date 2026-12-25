@@ -37,7 +37,7 @@ for (const route of routes) {
     const html = read(file)
     assert.equal(html.match(/<h1\b/g)?.length, 1)
     assert.match(html, /<title>[^<|—–]+ · HIMSISFO UNSIA<\/title>/)
-    assert.match(html, /href="(?:\.\.?\/)+assets\/css\/app\.css"/)
+    assert.match(html, /href="(?:\.\.?\/)+assets\/css\/app\.css(?:\?v=[a-f0-9]+)?"/)
     assert.doesNotMatch(html, /\.directory-private|community-draft\.json/)
     if (
       route.startsWith('artikel/') ||

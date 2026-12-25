@@ -1,5 +1,21 @@
+import { createHash } from 'node:crypto'
+import { existsSync, readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { features } from '@himsisfo/ui'
 import { email, instagram } from '../../../himsisfo-web-content/data/contacts.json'
+
+const assetVersions = new Map<string, string>()
+function assetVersion(file: string): string {
+  if (!file.endsWith('.css') && !file.endsWith('.js')) return ''
+  const cached = assetVersions.get(file)
+  if (cached !== undefined) return cached
+  const disk = resolve(process.cwd(), 'public/assets', file)
+  const v = existsSync(disk)
+    ? '?v=' + createHash('sha256').update(readFileSync(disk)).digest('hex').slice(0, 8)
+    : ''
+  assetVersions.set(file, v)
+  return v
+}
 
 if (!/^[a-z0-9._+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(email) || !/^[a-z0-9._]{1,30}$/i.test(instagram)) {
   throw new Error('Periksa email dan nama pengguna Instagram di contacts.json')
@@ -18,7 +34,7 @@ export function siteLinks(pathname: string) {
   const grouped = (name: string) => (name === 'karya' || name === 'kegiatan') && !features[name]
   const active = grouped(current) || ['artikel', 'kirim-tulisan'].includes(current) ? 'redaksi' : current
   function asset(file: string) {
-    return (import.meta.env.DEV ? base : local) + 'assets/' + file
+    return (import.meta.env.DEV ? base : local) + 'assets/' + file + (import.meta.env.DEV ? '' : assetVersion(file))
   }
   function link(name: string, suffix = '') {
     if (grouped(name)) {
