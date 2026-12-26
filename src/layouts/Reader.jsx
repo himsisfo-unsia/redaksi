@@ -70,11 +70,13 @@ export default function Reader({ site, section, page, article, work, related = [
   const { title, default: Content } = page
   const label = labels[section]
   if (!label || !title) throw new Error('Halaman detail tidak lengkap')
+  const extraScripts = section === 'karya' && title === 'Kirim karyamu' ? ['editorial'] : []
   return (
     <MainLayout
       site={site}
       title={title}
       description={title + ' · ' + label + ' HIMSISFO UNSIA'}
+      scripts={extraScripts}
     >
       <main id="konten" className="reader-page tw:wrap-anywhere">
         <Container className="reader-wrap">

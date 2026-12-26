@@ -47,7 +47,7 @@ export default function Hero({ link }) {
             </svg>
             <div className="dock-meta">
               <strong>Kirim karyamu</strong>
-              <span>Ajukan untuk edisi perdana</span>
+              <span>Ajukan karya untuk dikurasi</span>
             </div>
             <svg className="icon dock-trail" aria-hidden="true">
               <use href="#i-arrow-up-right" />

@@ -10,27 +10,36 @@ export default function MainLayout({
   noIndex = false,
   share,
 }) {
-  const { asset } = site
+  const { asset, canonical, ogImage } = site
+  const pageTitle = formatPageTitle(title)
+  const resolvedCanonical = share?.url || canonical
+  const resolvedImage = share?.imageUrl || ogImage
+  const resolvedAlt = share?.imageAlt || 'Redaksi HIMSISFO UNSIA'
+  const resolvedType = share ? 'article' : 'website'
   return (
     <html lang="id">
       <head>
         <meta charSet="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>{formatPageTitle(title)}</title>
+        <title>{pageTitle}</title>
         {description && <meta name="description" content={description} />}
-        {share && (
+        {!noIndex && resolvedCanonical && (
           <>
-            <link rel="canonical" href={share.url} />
-            <meta property="og:type" content="article" />
+            <link rel="canonical" href={resolvedCanonical} />
+            <meta property="og:type" content={resolvedType} />
             <meta property="og:site_name" content="Redaksi HIMSISFO UNSIA" />
             <meta property="og:locale" content="id_ID" />
-            <meta property="og:title" content={title} />
-            <meta property="og:description" content={description} />
-            <meta property="og:url" content={share.url} />
-            <meta property="og:image" content={share.imageUrl} />
-            <meta property="og:image:width" content="1200" />
-            <meta property="og:image:height" content="630" />
-            <meta property="og:image:alt" content={share.imageAlt} />
+            <meta property="og:title" content={share ? title : pageTitle} />
+            {description && <meta property="og:description" content={description} />}
+            <meta property="og:url" content={resolvedCanonical} />
+            {resolvedImage && (
+              <>
+                <meta property="og:image" content={resolvedImage} />
+                <meta property="og:image:width" content="1200" />
+                <meta property="og:image:height" content="630" />
+                <meta property="og:image:alt" content={resolvedAlt} />
+              </>
+            )}
             <meta name="twitter:card" content="summary_large_image" />
           </>
         )}

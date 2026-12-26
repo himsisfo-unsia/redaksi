@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://himsisfo-unsia.github.io/redaksi/sitemap.xml

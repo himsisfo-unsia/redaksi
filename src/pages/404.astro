@@ -1,0 +1,43 @@
+---
+import MainLayout from '../layouts/MainLayout.jsx'
+import { Container, LinkButton } from '@himsisfo/ui'
+import { siteLinks } from '../lib/links'
+
+const site = siteLinks(import.meta.env.BASE_URL, { absoluteAssets: true })
+---
+<MainLayout
+  site={site}
+  title="Halaman tidak ditemukan"
+  description="Artikel atau karya yang kamu cari tidak ditemukan di Redaksi HIMSISFO UNSIA."
+  noIndex={true}
+>
+  <main id="konten">
+    <section className="section tw:py-[clamp(4.5rem,9vw,8rem)]">
+      <Container>
+        <div className="empty-state tw:bg-panel tw:text-center" style={{ maxWidth: '640px', marginInline: 'auto' }}>
+          <p className="eyebrow tw:inline-flex tw:items-center tw:font-semibold tw:uppercase">
+            Galat 404
+          </p>
+          <h1 style={{ fontSize: 'clamp(1.9rem, 3.6vw, 2.75rem)', marginTop: '12px' }}>
+            Tulisan atau karya tidak ditemukan.
+          </h1>
+          <p className="tw:mt-3 tw:text-muted">
+            Tautan yang kamu buka mungkin sudah berubah atau belum tersedia. Silakan kembali ke
+            beranda Redaksi untuk melihat seluruh publikasi terbaru HIMSISFO UNSIA.
+          </p>
+          <div className="tw:mt-6 tw:flex tw:flex-wrap tw:justify-center tw:gap-2.5">
+            <LinkButton variant="navy" size="sm" {...site.link('redaksi')}>
+              Kembali ke Redaksi
+            </LinkButton>
+            <LinkButton variant="outline" size="sm" {...site.link('karya')}>
+              Lihat Karya Mahasiswa
+            </LinkButton>
+            <LinkButton variant="outline" size="sm" {...site.link('index')}>
+              Portal Utama HIMSISFO
+            </LinkButton>
+          </div>
+        </div>
+      </Container>
+    </section>
+  </main>
+</MainLayout>

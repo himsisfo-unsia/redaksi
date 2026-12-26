@@ -79,3 +79,20 @@ test('Etalase Karya memuat seluruh proyek dan apresiasi prestasi dari himsisfo-r
   }
   assert.equal((html.match(/data-category="proyek"/g) || []).length, workSlugs.length)
 })
+
+test('SEO default OG Redaksi, formulir Kirim Karya nyata, sitemap, robots, dan 404 tersedia', () => {
+  const home = read('dist/index.html')
+  const kirimKarya = read('dist/karya/kirim/index.html')
+  const robots = read('dist/robots.txt')
+  const sitemap = read('dist/sitemap.xml')
+  const notFound = read('dist/404.html')
+  assert.match(home, /rel="canonical" href="https:\/\/[^"]+"/)
+  assert.match(home, /property="og:image" content="https:\/\/[^"]+\/assets\/img\/share\/redaksi\.jpg"/)
+  assert.match(kirimKarya, /data-work-email=/)
+  assert.doesNotMatch(kirimKarya, /data-demo|Kode contoh ini/)
+  assert.match(robots, /Sitemap:\s*https:\/\/himsisfo-unsia\.github\.io\/redaksi\/sitemap\.xml/)
+  assert.match(sitemap, /artikel\/pedoman-sikap-mahasiswa-dan-organisasi\//)
+  assert.match(sitemap, /karya\/savora\//)
+  assert.match(notFound, /content="noindex, nosnippet"/)
+  assert.equal(notFound.match(/<h1\b/g)?.length, 1)
+})
